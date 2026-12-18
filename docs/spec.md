@@ -58,12 +58,27 @@ Ignition delay (time of max dT/dt) at the corners of the grid:
 - **Ignition-delay error < 10% on held-out runs** (the main metric).
 - An honest timing comparison: NN vs Cantera for 10,000 states in one batch, and for single states. Batched NN steps are usually faster; single-state calls may not be. Say so either way.
 
-## Your call (decide by Day 10, when you write `make_data.py`)
+## Decisions
 
-- [ ] **Exact grid:** for example `np.linspace(1000, 1400, 10)` × `np.linspace(0.5, 2.0, 16)` = 160 runs?
-- [ ] **How to handle the hot, short runs:** keep Δt = 1 µs and accept coarse ignition there; *or* narrow the range to 1000–1300 K; *or* use a smaller Δt (0.5 µs) for everything.
-- [ ] **How to balance fast and slow runs:** run every case for the same number of steps (for example 1,000), *or* weight samples by run when training.
-- [ ] **Transform:** log or Box–Cox.
+Settled on 18 Dec in `src/make_data.py`. To change one, edit the settings at the top of that file and re-run it.
+
+- [x] **Grid:** T0 = 1000–1400 K in 50 K steps (9 values) × φ = 0.5–2.0 in 0.1 steps (16 values) = **144 runs**. Round steps give readable file names and make it easy to hold out whole rows or columns.
+- [x] **Hot, short runs:** keep Δt = 1 µs and the full range. Measuring the delay to the nearest step costs at most about 3% at 1400 K, well inside the 10% target. If the hot runs do badly, that becomes a finding in the error analysis rather than something hidden by narrowing the range.
+- [x] **Balancing fast and slow runs:** each run stops at max(3 × its ignition delay, 300 µs). That gives 301–1,174 samples per run (about 4:1) instead of 60–1,174 (20:1), and every run reaches the hot tail after ignition. Any weighting happens later, when the training table is built.
+- [ ] **Transform:** log or Box–Cox. Decide on Day 13, when you build the training table.
+
+### The dataset (18 Dec)
+
+144 runs, 57,081 samples, 4.5 MB, generated in 7 s with Cantera 3.2.0. Every run ignited. Mass fractions sum to 1 within 2e-13, and none are negative. Radicals start at exactly 0 (the fresh mixture is only H2, O2 and N2), then climb through about 11 orders of magnitude (to about 1e-13 after the first step, up to about 1e-2). That's why the mass fractions need a log transform with a floor.
+
+### What the exploration plots showed (18 Dec)
+
+From `src/explore.py`:
+
+- **Two regimes.** For φ = 1, the delays at 1200–1400 K fit an Arrhenius line with an effective activation energy of 64 kJ/mol, close to the 71 kJ/mol barrier of H + O₂ → O + OH in this mechanism. At 1000 K that line predicts 164 µs, but Cantera gives 312 µs (1.9× slower), because H + O₂ + M → HO₂ + M takes H atoms away from branching. The surrogate has to learn both regimes, so the held-out runs should include some near 1000 K.
+- **Most runs stop before full equilibrium.** The final temperature is up to 106 K below the equilibrium value (worst case: 1100 K, φ = 2), because the last radicals recombine slowly. Ignition delay is unaffected. But the network never sees that last stretch, so compare rollouts with Cantera only up to each run's own end time. Raising `MIN_END` in `make_data.py` would cover it, at the cost of many more nearly flat samples.
+
+`src/simulate.py` solves the same cases with the solver's own variable steps. All 144 delays agree with the dataset to within 1 µs, the sampling step.
 
 ## Data issues and fixes
 

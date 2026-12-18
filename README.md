@@ -16,6 +16,10 @@ A small neural network that learns to step hydrogen–air ignition chemistry for
 
 *To write (Day 13): the data card — mechanism, species, temperature and equivalence-ratio ranges, number of runs and samples, Cantera version.*
 
+![Ignition delay against 1000/T0 for three mixtures](figures/ignition_delay.png)
+
+Above about 1150 K the ignition delays follow a straight Arrhenius line. Near 1000 K they climb above it, because H + O₂ + M → HO₂ + M competes with the branching reaction H + O₂ → O + OH.
+
 ## Method
 
 *To write: features, model, training and rollout. See [docs/spec.md](docs/spec.md) for the plan.*
@@ -31,7 +35,12 @@ You need Python 3.10–3.14 (Cantera 3.2.0 doesn't support 3.15 yet).
 ```bash
 python -m pip install -r requirements.txt
 python src/first_ignition.py        # one ignition → figures/first_ignition.png
+python src/simulate.py              # interactive: move sliders for T0, φ and pressure, and watch it ignite
+python src/make_data.py             # 144 ignition runs (~10 s) → data/raw/*.npz, data/ignition_delays.csv
+python src/explore.py               # plots of the dataset → figures/temperature_traces.png, figures/ignition_delay.png
 ```
+
+The raw runs aren't stored in the repo (see `.gitignore`); `make_data.py` rebuilds them exactly.
 
 ## Limitations
 
