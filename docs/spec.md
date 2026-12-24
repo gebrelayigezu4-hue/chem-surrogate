@@ -18,7 +18,7 @@ This is a small reproduction inspired by Prof. Hong Im's group at KAUST (Vijayar
 | Grid | T0 = 1000–1400 K (about 10 values) × φ = 0.5–2.0 (about 15 values) ≈ 150 runs |
 | Sampling | Fixed Δt = 1 µs; each run goes to about 3× its ignition delay |
 | Saved per run | t, T and all 10 mass fractions → `data/raw/*.npz` (not committed; rebuilt by `src/make_data.py`) |
-| Split | By whole runs: about 20% of the (T0, φ) cases held out, including a few at the edges of the grid |
+| Split | By whole runs: 97 train, 18 validation, 29 test (20%), fixed in `data/split.csv` |
 
 **Reference case** (`src/first_ignition.py`): 1100 K, φ = 1 → ignition delay **89 µs**, 2,729 K after 1 ms.
 
@@ -41,7 +41,7 @@ Ignition delay (time of max dT/dt) at the corners of the grid:
 ## Model
 
 1. **Input:** x = [T, transformed Yₖ] for the 8 reacting species. N2 and AR are dropped: at fixed pressure, T and the 8 mass fractions fix everything else, because the mass fractions sum to 1.
-2. **Transform:** log or Box–Cox on the mass fractions, floored at 1e-12, so trace radicals (H, O, OH, HO2) aren't drowned out. Then standardize every feature.
+2. **Transform:** Box–Cox with λ = 0.1 on the mass fractions, (Y^0.1 − 1) / 0.1, so trace radicals (H, O, OH, HO2) aren't drowned out. Then standardize every feature.
 3. **Target:** the change in x over one Δt, standardized.
 4. **Baseline:** linear regression (scikit-learn) on the same table.
 5. **Main model:** MLP, 3 hidden layers × 128 units, GELU, Adam (learning rate 1e-3), about 50 epochs, PyTorch on CPU.
@@ -65,7 +65,9 @@ Settled on 18 Dec in `src/make_data.py`. To change one, edit the settings at the
 - [x] **Grid:** T0 = 1000–1400 K in 50 K steps (9 values) × φ = 0.5–2.0 in 0.1 steps (16 values) = **144 runs**. Round steps give readable file names and make it easy to hold out whole rows or columns.
 - [x] **Hot, short runs:** keep Δt = 1 µs and the full range. Measuring the delay to the nearest step costs at most about 3% at 1400 K, well inside the 10% target. If the hot runs do badly, that becomes a finding in the error analysis rather than something hidden by narrowing the range.
 - [x] **Balancing fast and slow runs:** each run stops at max(3 × its ignition delay, 300 µs). That gives 301–1,174 samples per run (about 4:1) instead of 60–1,174 (20:1), and every run reaches the hot tail after ignition. Any weighting happens later, when the training table is built.
-- [ ] **Transform:** log or Box–Cox. Decide on Day 13, when you build the training table.
+- [x] **Transform (20 Dec):** Box–Cox with λ = 0.1, not log. See the trial below.
+- [x] **Split (20 Dec):** by whole runs, random with a fixed seed. Each T0 row gives 3 test and 2 validation runs; the 1000 K row gives 5 test runs, because that is where the second regime is. Validation runs are for choosing settings. Test runs are only for the final score.
+- [x] **Weighting (20 Dec):** none. Every row is kept, including the flat tail.
 
 ### The dataset (18 Dec)
 
@@ -82,4 +84,123 @@ From `src/explore.py`:
 
 ## Data issues and fixes
 
-*Fill in on Day 13, once you've built the training table: tiny mass fractions, the long flat tail after ignition, and what you did about each.*
+From building the training table with `src/make_table.py` (20 Dec). It has 56,937 rows: 37,398 train, 7,005 validation and 12,534 test. Each row is the state now (T and 8 transformed mass fractions) and its change over the next 1 µs.
+
+| Issue | What we measured | What we did |
+|---|---|---|
+| Tiny mass fractions | Radicals start at exactly 0 and climb to about 1e-2 | Box–Cox with λ = 0.1. It spreads out small values like a log does, but stays finite at 0, so no floor is needed |
+| The first step of each run | From 0 to a trace amount in 1 µs. For 6 of the 8 species this is the largest change in the training rows, up to 28 standard deviations | Kept, because every rollout starts there. Box–Cox makes it smaller than a log does (28 against 34) |
+| Flat tail after ignition | 71% of the training rows come after 1.3 × the ignition delay, and T changes by less than 1 K in 54% of all training rows | Kept. Thinning it made the end of the rollouts worse |
+| Hot runs ignite in a few steps | At 1400 K there are about 18 rows before ignition | Nothing yet. To check in the error analysis |
+
+**The trial behind the two choices.** A quick 3 × 128 network, 50 epochs, 3 random seeds per option, rolled out on the 18 validation runs. The test runs were not used.
+
+| Table | Delay error, median | Runs within 10% | Final T error, median |
+|---|---|---|---|
+| Log with a 1e-12 floor, all rows | 2.7–14.1% | 8–17 of 18 | 60–115 K |
+| **Box–Cox, all rows** | **2.6–4.0%** | **15–17 of 18** | **11–14 K** |
+| Box–Cox, tail thinned 10× | 2.7–4.7% | 15–17 of 18 | 21–86 K |
+
+Ranges are over the 3 seeds. Box–Cox wins mainly by being steadier. Two cautions: three seeds is a small sample, and the thinned table also got about half as many training steps, because it has half the rows. The worst single run was still 27–37% off with the chosen table, so the 10% target is not met everywhere yet.
+
+**What the test set can and cannot show.** The held-out runs sit on the same grid as the training runs, so most of them have close neighbours in the training set. A good score means the network interpolates well inside 1000–1400 K and φ = 0.5–2.0 at 1 atm. It says nothing about conditions outside that range.
+
+## First results (23 Dec), before tuning
+
+All scores here are on the **18 validation runs**. The test runs have not been used. Numbers for every model are in `results/table.md`.
+
+**How we score.** One-step R² is measured on the *change* over 1 µs, not on the next state. A model that says "nothing happens" gets R² = 0.9997 on the next temperature, which would look like a success. On the change it gets −0.16.
+
+**Linear baseline** (`src/train_baseline.py`): R² = 0.73 on the temperature change, but in rollout only 10 of 18 runs ignite and none has a delay within 10%. The cold runs drift below 0 K and blow up. So one-step scores alone don't show whether a model can simulate anything.
+
+**MLP** (`src/train_mlp.py`), three random starts:
+
+| Seed | R² of ΔT | Delay error, median | Worst | Within 10% |
+|---|---|---|---|---|
+| 0 | 0.9995 | 3.6% | 30.0% | 16 of 18 |
+| 1 | 0.9990 | 2.7% | 5.0% | 18 of 18 |
+| 2 | 0.9995 | 5.2% | 23.9% | 14 of 18 |
+
+Seed 1 has the lowest one-step R² and the best rollouts, so R² can't be used to pick the best network.
+
+### Where it goes wrong
+
+- **Cold starts.** Every error above 10% is at 1100 K or below, and every error above 15% is at 1000 K or 1050 K. Hot runs need about 20 steps to ignite; a 1000 K run needs about 300, so a small bias is repeated far more often.
+- **Before ignition, not during the jump.** Starting the rollout from Cantera's state at 80% of the ignition delay brings the error below 1% for all four cold validation runs.
+- **The network leaves the states it was trained on.** Take T0 = 1000 K, φ = 0.9 with seed 0, which ignites 30% early. On Cantera's own states, its radical growth is only 5–8% too fast. On its own rollout it has 1.6 times too many H atoms after 20 µs, 2.8 times too many after 50 µs, and the H atoms then grow 1.8 times as fast as they should. See "What the tuning taught us" below for the cause.
+- **The first steps matter in this run.** Starting it from Cantera's state at 20 µs cuts the error from −30% to −4%. This is not general: the networks trained with a falling learning rate only improve clearly when started at about 50 µs.
+- **The early and late errors can cancel.** For the same run, seed 1 is 2% off from the start, but 13% off when it starts from Cantera's state at 20 µs. Part of its good score is luck.
+- **Hydrogen isn't conserved.** We only force the mass fractions to add up to the right total. The number of H atoms still drifts: by 5–7% in the median run and by 47% in the worst (seed 0). In Cantera it is constant to 1e-11 percent. This run also ends 380 K too hot.
+
+### One fix tried
+
+The loss still jumps up and down late in training (`figures/loss.png`), so we let the learning rate fall to zero along a cosine curve. Same seeds, same epochs:
+
+| Learning rate | Within 10% (3 seeds) | Worst delay error | Final T error, median |
+|---|---|---|---|
+| Constant 1e-3 (current) | 14–18 of 18 | 5–30% | 24–50 K |
+| Falling to 0 | 15–17 of 18 | 27–37% | 11–14 K |
+
+It clearly improves the end of the runs, but not the cold ignition delays, so the two problems have different causes. Not adopted yet: decide together with the next experiments.
+
+## Tuning (23 Dec)
+
+Script: `src/tune.py`. Numbers: `results/tuning.md`. Validation runs only.
+
+**Rule, fixed before the first result:** (1) most validation runs within 10%, over all seeds; (2) if tied, the smaller worst error; (3) a bigger network must be clearly better, because it is slower.
+
+| Tested | Result |
+|---|---|
+| Nudged training states (0.3%, 1% and 3% of each column's spread), with the old answer or with Cantera's true answer | No effect: 47–49 of 54 for every option |
+| Width 64, 128, 256, 512 | 36, 48, 52 and 54 of 54 |
+
+The finalists again, with 5 new random starts:
+
+| Width | Learning rate | Within 10% | Worst error, mean over seeds | Time per state, relative to 128 |
+|---|---|---|---|---|
+| 512 | falls | 89 of 90 | 6.5% | 5.6× |
+| **256** | **falls** | **88 of 90** | 11.8% | **1.8×** |
+| 128 | falls | 76 of 90 | 31.0% | 1× |
+| 256 | constant | 64 of 90 | 25.0% | 1.8× |
+
+**Chosen: width 256, learning rate falling to 0, no nudges.** Size 512 has a smaller worst error, but gets only one more run right out of 90 and costs about three times as much per state as 256. The times are a rough measurement (batch of 10,000, one thread); the proper timing comes later.
+
+### What the tuning taught us
+
+- **Three seeds are not enough.** With seeds 0–2, a constant learning rate looked almost as good as a falling one at width 256 (51 against 52 of 54). With five new seeds it was far worse (64 against 88 of 90).
+- **The networks drift off the true path.** On Cantera's own cold states, widths 128 and 256 both get the growth rate of H atoms right to about 2%. In their own rollouts the error is 22% for width 128 and 7% for width 256. The drift is largest in HO2 and H2O2, and width 256 drifts about half as far.
+- **Why the nudges didn't help is still open.** The drift in HO2 and H2O2 (0.1–0.2 of the spread) is several times larger than our largest nudge (0.03), and it isn't random. Larger nudges in those two species are an idea for later.
+- **Temperature is not the cause.** Feeding the true temperature into the cold rollouts barely helps (mean error 9% instead of 11%). Feeding the true H, O and OH brings it below 1%.
+- **Hydrogen is conserved better, but not exactly.** The worst drift fell from 47% to 5%.
+
+### What is still wrong
+
+The run at 1000 K, φ = 0.9 is missed by 2 of the 3 final networks (−11% and −12%). Over all 8 seeds, every miss at width 256 is at 1000 K. The test set has 5 runs at 1000 K out of 29, so expect a few misses there.
+
+### How the test runs will be scored
+
+Once, with the three networks of `src/train_mlp.py` (seeds 0, 1, 2). We report all three, not the best one. After that, no setting changes.
+
+**Locked on 23 Dec 2026, before scoring:** width 256, 3 hidden layers, 50 epochs, batch 256, learning rate 1e-3 falling to 0, no nudges, seeds 0, 1 and 2. When one number is needed (CV, statement of purpose), it is the middle one of the three networks, not the best.
+
+## Final test (23 Dec): the 29 test runs, scored once
+
+Script: `src/score_test.py`. Numbers: `results/test.md`. Fingerprints of the three networks are in `results/test.json`.
+
+| Network | Within 10% | Delay error, median | Worst |
+|---|---|---|---|
+| Seed 0 | 27 of 29 | 2.1% | 19.1% |
+| Seed 1 | 27 of 29 | 1.1% | 17.8% |
+| Seed 2 | 26 of 29 | 1.9% | 13.3% |
+| Middle value of each column | 27 of 29 | 1.9% | 17.8% |
+| Linear regression | 1 of 29 | 91.3% | never ignites |
+
+- **What we quote:** the range over the three networks, 26–27 of 29 within 10% and a median error of 1.1–2.1%. The middle values come from different networks, so they don't describe any single one.
+- **The main goal (within 10%) is met from 1050 K up:** 72 of 72 cases (24 runs × 3 networks), worst 9.1%.
+- **It is not met at 1000 K:** 8 of 15 cases, worst 19.1%.
+- **Validation and test agree** (about 96% and 92% of cases), so the tuning did not overfit the validation runs badly.
+- **Resolution:** delays are read to the nearest 1 µs, so at 1400 K one step already counts as 5.6%.
+
+**A likely reason for the misses, not tested:** at 1000 K the random split left only one training run below φ = 1.0 (φ = 0.6). Six of the seven misses are at φ = 0.5–0.8. 1000 K is also the edge of the grid, so the networks have no colder runs to learn from.
+
+**If we improve the model later,** for example with more training runs near 1000 K, these 29 runs can't judge it fairly any more. We would make new test runs with Cantera, at temperatures between the grid points.

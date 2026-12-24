@@ -1,0 +1,1111 @@
+{
+ "locked": {
+  "width": 256,
+  "epochs": 50,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "date": "2026-12-23",
+  "weights_sha256": {
+   "0": "8481ee847765206f",
+   "1": "356677ce23874d38",
+   "2": "41e67a7e5a657be6"
+  }
+ },
+ "scores": {
+  "Linear regression": {
+   "r2_T": 0.7310680180071458,
+   "rmse_T": 4.581776093847167,
+   "runs": 29,
+   "ignited": 19,
+   "delay_error_median": 0.9130434782608696,
+   "delay_error_worst": null,
+   "within_target": 1,
+   "final_T_error_median": 151.77232949950348,
+   "rows": [
+    {
+     "run": "T1000_phi0.50",
+     "T0": 1000.0,
+     "phi": 0.5,
+     "tau_us": 303.99999999999994,
+     "tau_model_us": 63.0,
+     "delay_error": 0.7927631578947368,
+     "final_T_error": 221.14855376397372
+    },
+    {
+     "run": "T1000_phi0.70",
+     "T0": 1000.0,
+     "phi": 0.7,
+     "tau_us": 300.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 1.0009729924509526e+20
+    },
+    {
+     "run": "T1000_phi0.80",
+     "T0": 1000.0,
+     "phi": 0.8,
+     "tau_us": 303.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 1.9119194769932583e+20
+    },
+    {
+     "run": "T1000_phi1.50",
+     "T0": 1000.0,
+     "phi": 1.5,
+     "tau_us": 348.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 2.968428129382091e+23
+    },
+    {
+     "run": "T1000_phi1.60",
+     "T0": 1000.0,
+     "phi": 1.6,
+     "tau_us": 356.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 9.98079994617021e+23
+    },
+    {
+     "run": "T1050_phi0.70",
+     "T0": 1050.0,
+     "phi": 0.7,
+     "tau_us": 140.99999999999997,
+     "tau_model_us": 96.0,
+     "delay_error": 0.31914893617021267,
+     "final_T_error": 26.32373836522993
+    },
+    {
+     "run": "T1050_phi1.60",
+     "T0": 1050.0,
+     "phi": 1.6,
+     "tau_us": 156.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 288338617417.1814
+    },
+    {
+     "run": "T1050_phi1.90",
+     "T0": 1050.0,
+     "phi": 1.9,
+     "tau_us": 165.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 1089605130503.2458
+    },
+    {
+     "run": "T1100_phi0.70",
+     "T0": 1100.0,
+     "phi": 0.7,
+     "tau_us": 88.0,
+     "tau_model_us": 53.0,
+     "delay_error": 0.3977272727272727,
+     "final_T_error": 92.95482475882
+    },
+    {
+     "run": "T1100_phi1.80",
+     "T0": 1100.0,
+     "phi": 1.8,
+     "tau_us": 98.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 70592610.21599601
+    },
+    {
+     "run": "T1100_phi2.00",
+     "T0": 1100.0,
+     "phi": 2.0,
+     "tau_us": 102.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 106478600.1741772
+    },
+    {
+     "run": "T1150_phi0.90",
+     "T0": 1150.0,
+     "phi": 0.9,
+     "tau_us": 61.0,
+     "tau_model_us": 54.99999999999999,
+     "delay_error": 0.09836065573770503,
+     "final_T_error": 67.23385343134441
+    },
+    {
+     "run": "T1150_phi1.10",
+     "T0": 1150.0,
+     "phi": 1.1,
+     "tau_us": 62.0,
+     "tau_model_us": 88.0,
+     "delay_error": 0.41935483870967727,
+     "final_T_error": 99.30070797802136
+    },
+    {
+     "run": "T1150_phi1.20",
+     "T0": 1150.0,
+     "phi": 1.2,
+     "tau_us": 62.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 12829873.15460324
+    },
+    {
+     "run": "T1200_phi0.50",
+     "T0": 1200.0,
+     "phi": 0.5,
+     "tau_us": 48.0,
+     "tau_model_us": 32.99999999999999,
+     "delay_error": 0.3125000000000001,
+     "final_T_error": 254.56061771016675
+    },
+    {
+     "run": "T1200_phi1.10",
+     "T0": 1200.0,
+     "phi": 1.1,
+     "tau_us": 46.0,
+     "tau_model_us": 54.99999999999999,
+     "delay_error": 0.19565217391304346,
+     "final_T_error": 126.55228523012966
+    },
+    {
+     "run": "T1200_phi1.50",
+     "T0": 1200.0,
+     "phi": 1.5,
+     "tau_us": 48.0,
+     "tau_model_us": null,
+     "delay_error": null,
+     "final_T_error": 14433146.85560262
+    },
+    {
+     "run": "T1250_phi1.00",
+     "T0": 1250.0,
+     "phi": 1.0,
+     "tau_us": 35.0,
+     "tau_model_us": 44.0,
+     "delay_error": 0.2571428571428571,
+     "final_T_error": 135.6688430497329
+    },
+    {
+     "run": "T1250_phi1.20",
+     "T0": 1250.0,
+     "phi": 1.2,
+     "tau_us": 35.0,
+     "tau_model_us": 49.99999999999999,
+     "delay_error": 0.4285714285714286,
+     "final_T_error": 142.94351540708885
+    },
+    {
+     "run": "T1250_phi1.60",
+     "T0": 1250.0,
+     "phi": 1.6,
+     "tau_us": 37.0,
+     "tau_model_us": 73.0,
+     "delay_error": 0.972972972972973,
+     "final_T_error": 60.11679572842331
+    },
+    {
+     "run": "T1300_phi0.60",
+     "T0": 1300.0,
+     "phi": 0.6,
+     "tau_us": 28.0,
+     "tau_model_us": 31.0,
+     "delay_error": 0.1071428571428572,
+     "final_T_error": 65.92613441829235
+    },
+    {
+     "run": "T1300_phi0.80",
+     "T0": 1300.0,
+     "phi": 0.8,
+     "tau_us": 28.0,
+     "tau_model_us": 35.0,
+     "delay_error": 0.25,
+     "final_T_error": 85.17294121177883
+    },
+    {
+     "run": "T1300_phi2.00",
+     "T0": 1300.0,
+     "phi": 2.0,
+     "tau_us": 31.0,
+     "tau_model_us": 82.0,
+     "delay_error": 1.6451612903225805,
+     "final_T_error": 27.32598969522769
+    },
+    {
+     "run": "T1350_phi0.70",
+     "T0": 1350.0,
+     "phi": 0.7,
+     "tau_us": 23.0,
+     "tau_model_us": 31.0,
+     "delay_error": 0.34782608695652173,
+     "final_T_error": 44.614662066196615
+    },
+    {
+     "run": "T1350_phi1.40",
+     "T0": 1350.0,
+     "phi": 1.4,
+     "tau_us": 23.0,
+     "tau_model_us": 44.0,
+     "delay_error": 0.9130434782608696,
+     "final_T_error": 151.77232949950348
+    },
+    {
+     "run": "T1350_phi1.50",
+     "T0": 1350.0,
+     "phi": 1.5,
+     "tau_us": 23.0,
+     "tau_model_us": 46.0,
+     "delay_error": 1.0,
+     "final_T_error": 131.99696690004248
+    },
+    {
+     "run": "T1400_phi0.90",
+     "T0": 1400.0,
+     "phi": 0.9,
+     "tau_us": 18.0,
+     "tau_model_us": 32.99999999999999,
+     "delay_error": 0.833333333333333,
+     "final_T_error": 159.39463169438022
+    },
+    {
+     "run": "T1400_phi1.00",
+     "T0": 1400.0,
+     "phi": 1.0,
+     "tau_us": 18.0,
+     "tau_model_us": 34.0,
+     "delay_error": 0.8888888888888888,
+     "final_T_error": 181.8386112460521
+    },
+    {
+     "run": "T1400_phi1.80",
+     "T0": 1400.0,
+     "phi": 1.8,
+     "tau_us": 20.0,
+     "tau_model_us": 47.0,
+     "delay_error": 1.35,
+     "final_T_error": 82.36234290471702
+    }
+   ]
+  },
+  "Network, seed 0": {
+   "r2_T": 0.9998732728416303,
+   "rmse_T": 0.09945977764231614,
+   "runs": 29,
+   "ignited": 29,
+   "delay_error_median": 0.02083333333333326,
+   "delay_error_worst": 0.1910112359550562,
+   "within_target": 27,
+   "final_T_error_median": 10.163227310279126,
+   "rows": [
+    {
+     "run": "T1000_phi0.50",
+     "T0": 1000.0,
+     "phi": 0.5,
+     "tau_us": 303.99999999999994,
+     "tau_model_us": 337.0,
+     "delay_error": 0.10855263157894757,
+     "final_T_error": 190.08487161789571
+    },
+    {
+     "run": "T1000_phi0.70",
+     "T0": 1000.0,
+     "phi": 0.7,
+     "tau_us": 300.0,
+     "tau_model_us": 288.0,
+     "delay_error": 0.039999999999999925,
+     "final_T_error": 44.24269936622977
+    },
+    {
+     "run": "T1000_phi0.80",
+     "T0": 1000.0,
+     "phi": 0.8,
+     "tau_us": 303.0,
+     "tau_model_us": 277.0,
+     "delay_error": 0.08580858085808574,
+     "final_T_error": 10.323880270797872
+    },
+    {
+     "run": "T1000_phi1.50",
+     "T0": 1000.0,
+     "phi": 1.5,
+     "tau_us": 348.0,
+     "tau_model_us": 379.99999999999994,
+     "delay_error": 0.09195402298850563,
+     "final_T_error": 83.05429418128097
+    },
+    {
+     "run": "T1000_phi1.60",
+     "T0": 1000.0,
+     "phi": 1.6,
+     "tau_us": 356.0,
+     "tau_model_us": 424.0,
+     "delay_error": 0.1910112359550562,
+     "final_T_error": 48.94633362602326
+    },
+    {
+     "run": "T1050_phi0.70",
+     "T0": 1050.0,
+     "phi": 0.7,
+     "tau_us": 140.99999999999997,
+     "tau_model_us": 141.99999999999997,
+     "delay_error": 0.007092198581560183,
+     "final_T_error": 9.712156700556534
+    },
+    {
+     "run": "T1050_phi1.60",
+     "T0": 1050.0,
+     "phi": 1.6,
+     "tau_us": 156.0,
+     "tau_model_us": 156.0,
+     "delay_error": 0.0,
+     "final_T_error": 23.96308665975357
+    },
+    {
+     "run": "T1050_phi1.90",
+     "T0": 1050.0,
+     "phi": 1.9,
+     "tau_us": 165.0,
+     "tau_model_us": 179.99999999999997,
+     "delay_error": 0.09090909090909083,
+     "final_T_error": 28.10186373054239
+    },
+    {
+     "run": "T1100_phi0.70",
+     "T0": 1100.0,
+     "phi": 0.7,
+     "tau_us": 88.0,
+     "tau_model_us": 89.0,
+     "delay_error": 0.011363636363636243,
+     "final_T_error": 0.898723103895918
+    },
+    {
+     "run": "T1100_phi1.80",
+     "T0": 1100.0,
+     "phi": 1.8,
+     "tau_us": 98.0,
+     "tau_model_us": 99.0,
+     "delay_error": 0.010204081632652962,
+     "final_T_error": 25.619266924648855
+    },
+    {
+     "run": "T1100_phi2.00",
+     "T0": 1100.0,
+     "phi": 2.0,
+     "tau_us": 102.0,
+     "tau_model_us": 104.0,
+     "delay_error": 0.019607843137254832,
+     "final_T_error": 9.969444135930189
+    },
+    {
+     "run": "T1150_phi0.90",
+     "T0": 1150.0,
+     "phi": 0.9,
+     "tau_us": 61.0,
+     "tau_model_us": 59.99999999999999,
+     "delay_error": 0.016393442622950838,
+     "final_T_error": 13.591700919423147
+    },
+    {
+     "run": "T1150_phi1.10",
+     "T0": 1150.0,
+     "phi": 1.1,
+     "tau_us": 62.0,
+     "tau_model_us": 59.99999999999999,
+     "delay_error": 0.032258064516129115,
+     "final_T_error": 7.210482825622876
+    },
+    {
+     "run": "T1150_phi1.20",
+     "T0": 1150.0,
+     "phi": 1.2,
+     "tau_us": 62.0,
+     "tau_model_us": 61.0,
+     "delay_error": 0.016129032258064613,
+     "final_T_error": 6.321820423739609
+    },
+    {
+     "run": "T1200_phi0.50",
+     "T0": 1200.0,
+     "phi": 0.5,
+     "tau_us": 48.0,
+     "tau_model_us": 49.0,
+     "delay_error": 0.02083333333333326,
+     "final_T_error": 9.749371687485109
+    },
+    {
+     "run": "T1200_phi1.10",
+     "T0": 1200.0,
+     "phi": 1.1,
+     "tau_us": 46.0,
+     "tau_model_us": 44.99999999999999,
+     "delay_error": 0.021739130434782705,
+     "final_T_error": 4.6505849646441675
+    },
+    {
+     "run": "T1200_phi1.50",
+     "T0": 1200.0,
+     "phi": 1.5,
+     "tau_us": 48.0,
+     "tau_model_us": 47.0,
+     "delay_error": 0.02083333333333337,
+     "final_T_error": 6.03577377006286
+    },
+    {
+     "run": "T1250_phi1.00",
+     "T0": 1250.0,
+     "phi": 1.0,
+     "tau_us": 35.0,
+     "tau_model_us": 34.0,
+     "delay_error": 0.02857142857142847,
+     "final_T_error": 11.390092374613687
+    },
+    {
+     "run": "T1250_phi1.20",
+     "T0": 1250.0,
+     "phi": 1.2,
+     "tau_us": 35.0,
+     "tau_model_us": 35.0,
+     "delay_error": 0.0,
+     "final_T_error": 0.39546152825278114
+    },
+    {
+     "run": "T1250_phi1.60",
+     "T0": 1250.0,
+     "phi": 1.6,
+     "tau_us": 37.0,
+     "tau_model_us": 37.0,
+     "delay_error": 0.0,
+     "final_T_error": 2.6375679152611156
+    },
+    {
+     "run": "T1300_phi0.60",
+     "T0": 1300.0,
+     "phi": 0.6,
+     "tau_us": 28.0,
+     "tau_model_us": 28.0,
+     "delay_error": 0.0,
+     "final_T_error": 10.163227310279126
+    },
+    {
+     "run": "T1300_phi0.80",
+     "T0": 1300.0,
+     "phi": 0.8,
+     "tau_us": 28.0,
+     "tau_model_us": 27.0,
+     "delay_error": 0.0357142857142857,
+     "final_T_error": 12.131875355112243
+    },
+    {
+     "run": "T1300_phi2.00",
+     "T0": 1300.0,
+     "phi": 2.0,
+     "tau_us": 31.0,
+     "tau_model_us": 29.999999999999996,
+     "delay_error": 0.032258064516129115,
+     "final_T_error": 20.0909996356404
+    },
+    {
+     "run": "T1350_phi0.70",
+     "T0": 1350.0,
+     "phi": 0.7,
+     "tau_us": 23.0,
+     "tau_model_us": 23.0,
+     "delay_error": 0.0,
+     "final_T_error": 1.2779371831743447
+    },
+    {
+     "run": "T1350_phi1.40",
+     "T0": 1350.0,
+     "phi": 1.4,
+     "tau_us": 23.0,
+     "tau_model_us": 23.0,
+     "delay_error": 0.0,
+     "final_T_error": 3.1993016573428577
+    },
+    {
+     "run": "T1350_phi1.50",
+     "T0": 1350.0,
+     "phi": 1.5,
+     "tau_us": 23.0,
+     "tau_model_us": 23.0,
+     "delay_error": 0.0,
+     "final_T_error": 4.473102213549282
+    },
+    {
+     "run": "T1400_phi0.90",
+     "T0": 1400.0,
+     "phi": 0.9,
+     "tau_us": 18.0,
+     "tau_model_us": 18.999999999999996,
+     "delay_error": 0.05555555555555536,
+     "final_T_error": 13.099119612118557
+    },
+    {
+     "run": "T1400_phi1.00",
+     "T0": 1400.0,
+     "phi": 1.0,
+     "tau_us": 18.0,
+     "tau_model_us": 18.999999999999996,
+     "delay_error": 0.05555555555555536,
+     "final_T_error": 12.270988254736949
+    },
+    {
+     "run": "T1400_phi1.80",
+     "T0": 1400.0,
+     "phi": 1.8,
+     "tau_us": 20.0,
+     "tau_model_us": 20.0,
+     "delay_error": 0.0,
+     "final_T_error": 1.1537162996919506
+    }
+   ]
+  },
+  "Network, seed 1": {
+   "r2_T": 0.9998960987609125,
+   "rmse_T": 0.0900581453773198,
+   "runs": 29,
+   "ignited": 29,
+   "delay_error_median": 0.011363636363636354,
+   "delay_error_worst": 0.17763157894736825,
+   "within_target": 27,
+   "final_T_error_median": 16.334222290950493,
+   "rows": [
+    {
+     "run": "T1000_phi0.50",
+     "T0": 1000.0,
+     "phi": 0.5,
+     "tau_us": 303.99999999999994,
+     "tau_model_us": 250.0,
+     "delay_error": 0.17763157894736825,
+     "final_T_error": 152.1231602339576
+    },
+    {
+     "run": "T1000_phi0.70",
+     "T0": 1000.0,
+     "phi": 0.7,
+     "tau_us": 300.0,
+     "tau_model_us": 268.0,
+     "delay_error": 0.10666666666666658,
+     "final_T_error": 91.42123740241686
+    },
+    {
+     "run": "T1000_phi0.80",
+     "T0": 1000.0,
+     "phi": 0.8,
+     "tau_us": 303.0,
+     "tau_model_us": 277.0,
+     "delay_error": 0.08580858085808574,
+     "final_T_error": 99.43414587510051
+    },
+    {
+     "run": "T1000_phi1.50",
+     "T0": 1000.0,
+     "phi": 1.5,
+     "tau_us": 348.0,
+     "tau_model_us": 358.0,
+     "delay_error": 0.028735632183908066,
+     "final_T_error": 42.14333645637953
+    },
+    {
+     "run": "T1000_phi1.60",
+     "T0": 1000.0,
+     "phi": 1.6,
+     "tau_us": 356.0,
+     "tau_model_us": 375.0,
+     "delay_error": 0.05337078651685401,
+     "final_T_error": 93.13936588678553
+    },
+    {
+     "run": "T1050_phi0.70",
+     "T0": 1050.0,
+     "phi": 0.7,
+     "tau_us": 140.99999999999997,
+     "tau_model_us": 133.0,
+     "delay_error": 0.05673758865248213,
+     "final_T_error": 26.899079995188004
+    },
+    {
+     "run": "T1050_phi1.60",
+     "T0": 1050.0,
+     "phi": 1.6,
+     "tau_us": 156.0,
+     "tau_model_us": 156.0,
+     "delay_error": 0.0,
+     "final_T_error": 22.022270969186593
+    },
+    {
+     "run": "T1050_phi1.90",
+     "T0": 1050.0,
+     "phi": 1.9,
+     "tau_us": 165.0,
+     "tau_model_us": 166.0,
+     "delay_error": 0.0060606060606061,
+     "final_T_error": 10.78441825213531
+    },
+    {
+     "run": "T1100_phi0.70",
+     "T0": 1100.0,
+     "phi": 0.7,
+     "tau_us": 88.0,
+     "tau_model_us": 87.0,
+     "delay_error": 0.011363636363636354,
+     "final_T_error": 6.687358950589896
+    },
+    {
+     "run": "T1100_phi1.80",
+     "T0": 1100.0,
+     "phi": 1.8,
+     "tau_us": 98.0,
+     "tau_model_us": 99.0,
+     "delay_error": 0.010204081632652962,
+     "final_T_error": 21.531053513073402
+    },
+    {
+     "run": "T1100_phi2.00",
+     "T0": 1100.0,
+     "phi": 2.0,
+     "tau_us": 102.0,
+     "tau_model_us": 102.0,
+     "delay_error": 0.0,
+     "final_T_error": 18.983928875196852
+    },
+    {
+     "run": "T1150_phi0.90",
+     "T0": 1150.0,
+     "phi": 0.9,
+     "tau_us": 61.0,
+     "tau_model_us": 62.0,
+     "delay_error": 0.016393442622950838,
+     "final_T_error": 24.830542029202206
+    },
+    {
+     "run": "T1150_phi1.10",
+     "T0": 1150.0,
+     "phi": 1.1,
+     "tau_us": 62.0,
+     "tau_model_us": 63.0,
+     "delay_error": 0.016129032258064502,
+     "final_T_error": 16.334222290950493
+    },
+    {
+     "run": "T1150_phi1.20",
+     "T0": 1150.0,
+     "phi": 1.2,
+     "tau_us": 62.0,
+     "tau_model_us": 64.0,
+     "delay_error": 0.032258064516129004,
+     "final_T_error": 11.642298032213603
+    },
+    {
+     "run": "T1200_phi0.50",
+     "T0": 1200.0,
+     "phi": 0.5,
+     "tau_us": 48.0,
+     "tau_model_us": 47.0,
+     "delay_error": 0.02083333333333337,
+     "final_T_error": 20.243865471376466
+    },
+    {
+     "run": "T1200_phi1.10",
+     "T0": 1200.0,
+     "phi": 1.1,
+     "tau_us": 46.0,
+     "tau_model_us": 46.0,
+     "delay_error": 0.0,
+     "final_T_error": 7.36376188238637
+    },
+    {
+     "run": "T1200_phi1.50",
+     "T0": 1200.0,
+     "phi": 1.5,
+     "tau_us": 48.0,
+     "tau_model_us": 48.0,
+     "delay_error": 0.0,
+     "final_T_error": 1.4550326074404438
+    },
+    {
+     "run": "T1250_phi1.00",
+     "T0": 1250.0,
+     "phi": 1.0,
+     "tau_us": 35.0,
+     "tau_model_us": 35.0,
+     "delay_error": 0.0,
+     "final_T_error": 7.482379658646096
+    },
+    {
+     "run": "T1250_phi1.20",
+     "T0": 1250.0,
+     "phi": 1.2,
+     "tau_us": 35.0,
+     "tau_model_us": 36.0,
+     "delay_error": 0.028571428571428692,
+     "final_T_error": 5.500254124836374
+    },
+    {
+     "run": "T1250_phi1.60",
+     "T0": 1250.0,
+     "phi": 1.6,
+     "tau_us": 37.0,
+     "tau_model_us": 37.0,
+     "delay_error": 0.0,
+     "final_T_error": 6.359262742608735
+    },
+    {
+     "run": "T1300_phi0.60",
+     "T0": 1300.0,
+     "phi": 0.6,
+     "tau_us": 28.0,
+     "tau_model_us": 28.0,
+     "delay_error": 0.0,
+     "final_T_error": 22.262633510260457
+    },
+    {
+     "run": "T1300_phi0.80",
+     "T0": 1300.0,
+     "phi": 0.8,
+     "tau_us": 28.0,
+     "tau_model_us": 28.0,
+     "delay_error": 0.0,
+     "final_T_error": 0.5033382130686732
+    },
+    {
+     "run": "T1300_phi2.00",
+     "T0": 1300.0,
+     "phi": 2.0,
+     "tau_us": 31.0,
+     "tau_model_us": 29.999999999999996,
+     "delay_error": 0.032258064516129115,
+     "final_T_error": 2.4968031677613
+    },
+    {
+     "run": "T1350_phi0.70",
+     "T0": 1350.0,
+     "phi": 0.7,
+     "tau_us": 23.0,
+     "tau_model_us": 23.0,
+     "delay_error": 0.0,
+     "final_T_error": 8.055325457618892
+    },
+    {
+     "run": "T1350_phi1.40",
+     "T0": 1350.0,
+     "phi": 1.4,
+     "tau_us": 23.0,
+     "tau_model_us": 23.0,
+     "delay_error": 0.0,
+     "final_T_error": 10.114325145154908
+    },
+    {
+     "run": "T1350_phi1.50",
+     "T0": 1350.0,
+     "phi": 1.5,
+     "tau_us": 23.0,
+     "tau_model_us": 23.0,
+     "delay_error": 0.0,
+     "final_T_error": 7.7422172376786875
+    },
+    {
+     "run": "T1400_phi0.90",
+     "T0": 1400.0,
+     "phi": 0.9,
+     "tau_us": 18.0,
+     "tau_model_us": 18.999999999999996,
+     "delay_error": 0.05555555555555536,
+     "final_T_error": 24.8395416048902
+    },
+    {
+     "run": "T1400_phi1.00",
+     "T0": 1400.0,
+     "phi": 1.0,
+     "tau_us": 18.0,
+     "tau_model_us": 18.999999999999996,
+     "delay_error": 0.05555555555555536,
+     "final_T_error": 16.933355868073704
+    },
+    {
+     "run": "T1400_phi1.80",
+     "T0": 1400.0,
+     "phi": 1.8,
+     "tau_us": 20.0,
+     "tau_model_us": 20.0,
+     "delay_error": 0.0,
+     "final_T_error": 4.683352117124741
+    }
+   ]
+  },
+  "Network, seed 2": {
+   "r2_T": 0.999909629613161,
+   "rmse_T": 0.08398963738997571,
+   "runs": 29,
+   "ignited": 29,
+   "delay_error_median": 0.019230769230769162,
+   "delay_error_worst": 0.1333333333333333,
+   "within_target": 26,
+   "final_T_error_median": 5.59894056137,
+   "rows": [
+    {
+     "run": "T1000_phi0.50",
+     "T0": 1000.0,
+     "phi": 0.5,
+     "tau_us": 303.99999999999994,
+     "tau_model_us": 268.0,
+     "delay_error": 0.11842105263157876,
+     "final_T_error": 63.69061238735276
+    },
+    {
+     "run": "T1000_phi0.70",
+     "T0": 1000.0,
+     "phi": 0.7,
+     "tau_us": 300.0,
+     "tau_model_us": 260.0,
+     "delay_error": 0.1333333333333333,
+     "final_T_error": 8.41455106129888
+    },
+    {
+     "run": "T1000_phi0.80",
+     "T0": 1000.0,
+     "phi": 0.8,
+     "tau_us": 303.0,
+     "tau_model_us": 263.99999999999994,
+     "delay_error": 0.12871287128712883,
+     "final_T_error": 3.611377420642839
+    },
+    {
+     "run": "T1000_phi1.50",
+     "T0": 1000.0,
+     "phi": 1.5,
+     "tau_us": 348.0,
+     "tau_model_us": 357.0,
+     "delay_error": 0.02586206896551735,
+     "final_T_error": 26.227380672999516
+    },
+    {
+     "run": "T1000_phi1.60",
+     "T0": 1000.0,
+     "phi": 1.6,
+     "tau_us": 356.0,
+     "tau_model_us": 378.0,
+     "delay_error": 0.061797752808988804,
+     "final_T_error": 28.19815052906324
+    },
+    {
+     "run": "T1050_phi0.70",
+     "T0": 1050.0,
+     "phi": 0.7,
+     "tau_us": 140.99999999999997,
+     "tau_model_us": 136.0,
+     "delay_error": 0.03546099290780136,
+     "final_T_error": 5.59894056137
+    },
+    {
+     "run": "T1050_phi1.60",
+     "T0": 1050.0,
+     "phi": 1.6,
+     "tau_us": 156.0,
+     "tau_model_us": 159.0,
+     "delay_error": 0.019230769230769162,
+     "final_T_error": 7.183999307666454
+    },
+    {
+     "run": "T1050_phi1.90",
+     "T0": 1050.0,
+     "phi": 1.9,
+     "tau_us": 165.0,
+     "tau_model_us": 173.0,
+     "delay_error": 0.048484848484848575,
+     "final_T_error": 9.150858431531105
+    },
+    {
+     "run": "T1100_phi0.70",
+     "T0": 1100.0,
+     "phi": 0.7,
+     "tau_us": 88.0,
+     "tau_model_us": 88.0,
+     "delay_error": 0.0,
+     "final_T_error": 3.339389088855569
+    },
+    {
+     "run": "T1100_phi1.80",
+     "T0": 1100.0,
+     "phi": 1.8,
+     "tau_us": 98.0,
+     "tau_model_us": 101.0,
+     "delay_error": 0.03061224489795933,
+     "final_T_error": 6.555013722119838
+    },
+    {
+     "run": "T1100_phi2.00",
+     "T0": 1100.0,
+     "phi": 2.0,
+     "tau_us": 102.0,
+     "tau_model_us": 104.99999999999999,
+     "delay_error": 0.02941176470588225,
+     "final_T_error": 2.4057929205587243
+    },
+    {
+     "run": "T1150_phi0.90",
+     "T0": 1150.0,
+     "phi": 0.9,
+     "tau_us": 61.0,
+     "tau_model_us": 61.0,
+     "delay_error": 0.0,
+     "final_T_error": 3.66169294012343
+    },
+    {
+     "run": "T1150_phi1.10",
+     "T0": 1150.0,
+     "phi": 1.1,
+     "tau_us": 62.0,
+     "tau_model_us": 62.0,
+     "delay_error": 0.0,
+     "final_T_error": 0.1444371569841678
+    },
+    {
+     "run": "T1150_phi1.20",
+     "T0": 1150.0,
+     "phi": 1.2,
+     "tau_us": 62.0,
+     "tau_model_us": 63.0,
+     "delay_error": 0.016129032258064502,
+     "final_T_error": 1.3754067490012858
+    },
+    {
+     "run": "T1200_phi0.50",
+     "T0": 1200.0,
+     "phi": 0.5,
+     "tau_us": 48.0,
+     "tau_model_us": 49.0,
+     "delay_error": 0.02083333333333326,
+     "final_T_error": 0.08100803109482513
+    },
+    {
+     "run": "T1200_phi1.10",
+     "T0": 1200.0,
+     "phi": 1.1,
+     "tau_us": 46.0,
+     "tau_model_us": 46.0,
+     "delay_error": 0.0,
+     "final_T_error": 3.7183744242156536
+    },
+    {
+     "run": "T1200_phi1.50",
+     "T0": 1200.0,
+     "phi": 1.5,
+     "tau_us": 48.0,
+     "tau_model_us": 48.0,
+     "delay_error": 0.0,
+     "final_T_error": 1.0769841012879624
+    },
+    {
+     "run": "T1250_phi1.00",
+     "T0": 1250.0,
+     "phi": 1.0,
+     "tau_us": 35.0,
+     "tau_model_us": 35.0,
+     "delay_error": 0.0,
+     "final_T_error": 7.333181418212462
+    },
+    {
+     "run": "T1250_phi1.20",
+     "T0": 1250.0,
+     "phi": 1.2,
+     "tau_us": 35.0,
+     "tau_model_us": 35.0,
+     "delay_error": 0.0,
+     "final_T_error": 6.373853583746495
+    },
+    {
+     "run": "T1250_phi1.60",
+     "T0": 1250.0,
+     "phi": 1.6,
+     "tau_us": 37.0,
+     "tau_model_us": 37.0,
+     "delay_error": 0.0,
+     "final_T_error": 3.8982828342500397
+    },
+    {
+     "run": "T1300_phi0.60",
+     "T0": 1300.0,
+     "phi": 0.6,
+     "tau_us": 28.0,
+     "tau_model_us": 28.0,
+     "delay_error": 0.0,
+     "final_T_error": 8.73601665886963
+    },
+    {
+     "run": "T1300_phi0.80",
+     "T0": 1300.0,
+     "phi": 0.8,
+     "tau_us": 28.0,
+     "tau_model_us": 27.0,
+     "delay_error": 0.0357142857142857,
+     "final_T_error": 5.752690261206226
+    },
+    {
+     "run": "T1300_phi2.00",
+     "T0": 1300.0,
+     "phi": 2.0,
+     "tau_us": 31.0,
+     "tau_model_us": 29.999999999999996,
+     "delay_error": 0.032258064516129115,
+     "final_T_error": 1.73453091760166
+    },
+    {
+     "run": "T1350_phi0.70",
+     "T0": 1350.0,
+     "phi": 0.7,
+     "tau_us": 23.0,
+     "tau_model_us": 23.0,
+     "delay_error": 0.0,
+     "final_T_error": 3.4294748653351235
+    },
+    {
+     "run": "T1350_phi1.40",
+     "T0": 1350.0,
+     "phi": 1.4,
+     "tau_us": 23.0,
+     "tau_model_us": 23.0,
+     "delay_error": 0.0,
+     "final_T_error": 3.967902875872369
+    },
+    {
+     "run": "T1350_phi1.50",
+     "T0": 1350.0,
+     "phi": 1.5,
+     "tau_us": 23.0,
+     "tau_model_us": 23.0,
+     "delay_error": 0.0,
+     "final_T_error": 4.487419859420697
+    },
+    {
+     "run": "T1400_phi0.90",
+     "T0": 1400.0,
+     "phi": 0.9,
+     "tau_us": 18.0,
+     "tau_model_us": 18.999999999999996,
+     "delay_error": 0.05555555555555536,
+     "final_T_error": 16.47053613327853
+    },
+    {
+     "run": "T1400_phi1.00",
+     "T0": 1400.0,
+     "phi": 1.0,
+     "tau_us": 18.0,
+     "tau_model_us": 18.999999999999996,
+     "delay_error": 0.05555555555555536,
+     "final_T_error": 11.938659053639185
+    },
+    {
+     "run": "T1400_phi1.80",
+     "T0": 1400.0,
+     "phi": 1.8,
+     "tau_us": 20.0,
+     "tau_model_us": 20.0,
+     "delay_error": 0.0,
+     "final_T_error": 7.23470334160038
+    }
+   ]
+  }
+ }
+}

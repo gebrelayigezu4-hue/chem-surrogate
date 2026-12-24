@@ -1,0 +1,79 @@
+{
+  "Linear regression": {
+    "r2_T": 0.7273654403628698,
+    "rmse_T": 4.813238402006999,
+    "r2_species_worst": 0.22333083394882414,
+    "runs": 18,
+    "ignited": 10,
+    "delay_error_median": 1.133684210526316,
+    "delay_error_worst": null,
+    "within_target": 0,
+    "final_T_error_median": 255.6871859053365
+  },
+  "MLP 3\u00d7128, constant learning rate, seed 0": {
+    "r2_T": 0.9994862247575379,
+    "rmse_T": 0.20894573271406103,
+    "r2_species_worst": 0.9983808972597887,
+    "runs": 18,
+    "ignited": 18,
+    "delay_error_median": 0.0357142857142857,
+    "delay_error_worst": 0.2996742671009772,
+    "within_target": 16,
+    "final_T_error_median": 49.66814573010424
+  },
+  "MLP 3\u00d7128, constant learning rate, seed 1": {
+    "r2_T": 0.9990477121705476,
+    "rmse_T": 0.28446643920196496,
+    "r2_species_worst": 0.9985772305785865,
+    "runs": 18,
+    "ignited": 18,
+    "delay_error_median": 0.026671408250355577,
+    "delay_error_worst": 0.050000000000000044,
+    "within_target": 18,
+    "final_T_error_median": 48.82502650059155
+  },
+  "MLP 3\u00d7128, constant learning rate, seed 2": {
+    "r2_T": 0.9994916210463171,
+    "rmse_T": 0.20784553583284646,
+    "r2_species_worst": 0.9978453309660182,
+    "runs": 18,
+    "ignited": 18,
+    "delay_error_median": 0.052027027027027106,
+    "delay_error_worst": 0.23899371069182385,
+    "within_target": 14,
+    "final_T_error_median": 24.21936211335992
+  },
+  "MLP 3\u00d7256, falling learning rate, seed 0": {
+    "r2_T": 0.9998670330074142,
+    "rmse_T": 0.10629647008307272,
+    "r2_species_worst": 0.9996858238590488,
+    "runs": 18,
+    "ignited": 18,
+    "delay_error_median": 0.023448181569592608,
+    "delay_error_worst": 0.11074918566775249,
+    "within_target": 17,
+    "final_T_error_median": 12.806661293312573
+  },
+  "MLP 3\u00d7256, falling learning rate, seed 1": {
+    "r2_T": 0.9999151620080594,
+    "rmse_T": 0.08490672893033273,
+    "r2_species_worst": 0.9997119868479124,
+    "runs": 18,
+    "ignited": 18,
+    "delay_error_median": 0.005494505494505586,
+    "delay_error_worst": 0.06840390879478819,
+    "within_target": 18,
+    "final_T_error_median": 10.038974017002374
+  },
+  "MLP 3\u00d7256, falling learning rate, seed 2": {
+    "r2_T": 0.999909683680566,
+    "rmse_T": 0.0876052301746919,
+    "r2_species_worst": 0.9996844505946557,
+    "runs": 18,
+    "ignited": 18,
+    "delay_error_median": 0.012847446670976148,
+    "delay_error_worst": 0.11726384364820852,
+    "within_target": 17,
+    "final_T_error_median": 5.763142162131999
+  }
+}
