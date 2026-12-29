@@ -143,8 +143,8 @@ def save_scores(name, one_step, roll):
         return "never ignites" if x is None else f"{100 * x:.1f}%"
 
     lines = ["# Results", "",
-             "Scores on the **18 validation runs**. The 29 test runs stay untouched until every",
-             "setting is final. Written by the training scripts; don't edit by hand.", "",
+             "Scores on the **18 validation runs**, used for choosing settings. The 29 test runs were",
+             "scored separately, once: see test.md. Written by the training scripts; don't edit by hand.", "",
              "| Model | R² of ΔT, one step | RMSE of ΔT [K] | Worst species R² | Runs that ignite "
              "| Delay error, median | Delay error, worst | Runs within 10% | Final T error, median [K] |",
              "|---|---|---|---|---|---|---|---|---|"]

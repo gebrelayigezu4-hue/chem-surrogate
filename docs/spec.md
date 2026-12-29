@@ -1,6 +1,6 @@
 # Spec: chem-surrogate
 
-*Draft, 18 Dec 2026. The question, data, model and metrics were agreed when the project was chosen. The sections marked "your call" are still open.*
+*Written as a plan on 18 Dec 2026, before any result. Results and decisions were added as they came, up to version 0.1 on 29 Dec 2026. Where a later choice replaced the plan, a note says so.*
 
 ## The question
 
@@ -44,7 +44,7 @@ Ignition delay (time of max dT/dt) at the corners of the grid:
 2. **Transform:** Box–Cox with λ = 0.1 on the mass fractions, (Y^0.1 − 1) / 0.1, so trace radicals (H, O, OH, HO2) aren't drowned out. Then standardize every feature.
 3. **Target:** the change in x over one Δt, standardized.
 4. **Baseline:** linear regression (scikit-learn) on the same table.
-5. **Main model:** MLP, 3 hidden layers × 128 units, GELU, Adam (learning rate 1e-3), about 50 epochs, PyTorch on CPU.
+5. **Main model:** MLP, 3 hidden layers × 128 units, GELU, Adam (learning rate 1e-3), about 50 epochs, PyTorch on CPU. *(Tuning later changed this to 256 units and a learning rate that falls to 0.)*
 6. **Rollout:** start from a held-out initial state and apply the MLP step by step. After each step, clip mass fractions at 0 and renormalize them so they sum to 1.
 
 ## Hero figure
@@ -52,11 +52,21 @@ Ignition delay (time of max dT/dt) at the corners of the grid:
 (a) Temperature vs time, NN rollout vs Cantera, for 3 held-out cases.
 (b) Parity plot of predicted vs true ignition delay for every held-out run (log axes, with ±10% bands).
 
+*Made on 29 Dec with `src/hero.py`. The three runs in (a) are the test runs with the middle mixture at 1000, 1200 and 1400 K, a rule fixed before drawing. Panel (b) uses the scores saved on 23 Dec.*
+
 ## Success metrics
 
 - One-step test R² ≥ 0.99 on temperature.
 - **Ignition-delay error < 10% on held-out runs** (the main metric).
 - An honest timing comparison: NN vs Cantera for 10,000 states in one batch, and for single states. Batched NN steps are usually faster; single-state calls may not be. Say so either way.
+
+**Were they met?** (29 Dec)
+
+| Goal | Result | Met? |
+|---|---|---|
+| One-step test R² ≥ 0.99 on the temperature change | 0.9999 for all three networks | Yes |
+| Ignition delay within 10% on held-out runs | 27, 27 and 26 of 29 | From 1050 K up, yes. At 1000 K, no |
+| An honest timing comparison | 13× faster for 10,000 states at once, 18× slower for one ignition | Yes, reported both ways |
 
 ## Decisions
 
@@ -204,3 +214,39 @@ Script: `src/score_test.py`. Numbers: `results/test.md`. Fingerprints of the thr
 **A likely reason for the misses, not tested:** at 1000 K the random split left only one training run below φ = 1.0 (φ = 0.6). Six of the seven misses are at φ = 0.5–0.8. 1000 K is also the edge of the grid, so the networks have no colder runs to learn from.
 
 **If we improve the model later,** for example with more training runs near 1000 K, these 29 runs can't judge it fairly any more. We would make new test runs with Cantera, at temperatures between the grid points.
+
+## Speed (24 Dec)
+
+Script: `src/speed.py`. Numbers: `results/speed.md`. Laptop with an AMD Ryzen AI 7 350, one core for each side, no GPU.
+
+**Rules, fixed before the first timing:** the same job for both (temperature and mass fractions in and out, all conversions included); the same core count, taking turns; Cantera at its best; and the result is reported either way.
+
+**Added after the first results:** the steadiness check, the job with 1,000 whole ignitions, and two more Cantera settings (atol 1e-13). All three make the test stricter. Before the faster Cantera setting was added, the first row read 14–15×.
+
+**Which Cantera?** Its default tolerances are far stricter than the network can match. We used the fastest tolerance that is still at least as accurate as the best network on both exams: rtol 1e-3, atol 1e-13. The absolute tolerance has to stay small because the radicals start out tiny. A tighter setting for the radicals costs almost nothing, so in fact this Cantera is about three times more accurate than the network on one step.
+
+| Job | Cantera | Network | Network is (3 runs) |
+|---|---|---|---|
+| 10,000 states at once, time per state | 40 µs | 3.1 µs | **12.6, 13.1 and 13.5× faster** |
+| One state | 41 µs | 64 µs | 1.5–1.6× slower |
+| One whole ignition | 1.35 ms | 24 ms | 18–19× slower |
+| 1,000 whole ignitions at once, time per ignition | 1.35 ms | 1.1 ms | 1.2× faster |
+
+The saved run is the one with the middle ratio. The network breaks even at about 2 states per call.
+
+### Why the winner changes
+
+- **The network has a fixed cost per call,** about 60 µs. Shared by 10,000 states it disappears; with one state it is nearly everything.
+- **Cantera pays for restarting.** Restarting for every state costs 40 µs per simulated microsecond. Following one ignition without restarting costs about 3.5 µs. So most of the 13× comes from the restarts that a flow solver forces on it.
+
+### Limits of this comparison
+
+- **Python overhead:** 5.5 of Cantera's 40 µs are spent in the Python loop around it. Without them, the network would be about 11× faster.
+- **Not the fastest possible chemistry solver:** compiled solvers with an analytical Jacobian exist, and we didn't test one. Cantera's preconditioned solver for large mechanisms was slower here (79 µs against 47 µs at rtol 1e-5).
+- **Our time step is 1 µs.** With a longer flow time step, Cantera restarts less often, while the network must take more steps. We expect the advantage to shrink then. Not tested.
+- **The mechanism is small** (10 species). Larger ones should favour a surrogate more. Not tested.
+- **Training isn't free.** Data and training take about 50 s, repaid after about 1.4 million state updates (10,000 cells for 140 time steps).
+
+### Runs we rejected
+
+Two runs were not steady: in the first, the laptop was plugged in halfway and the processor sped up; in the other, the speed also changed. `src/speed.py` now checks this (Cantera's time per state must agree between the first two jobs) and saves nothing if it fails. One of the three runs we kept was about 1.45× slower throughout, on both sides, so its ratios are still valid.

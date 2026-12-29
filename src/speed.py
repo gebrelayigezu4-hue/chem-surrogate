@@ -5,9 +5,10 @@ Four jobs, because the answer depends on how the chemistry is used:
                  does for all its cells in every time step
     one state    advance a single state by 1 us
     one ignition simulate one parcel from start to finish
-    many ignitions   the same for 1,000 parcels at once
+    many         the same for 1,000 parcels at once
+    ignitions
 
-Rules, fixed before the first timing:
+Rules (1 to 4 were fixed before the first timing):
     1. Same job. Both get temperature and mass fractions and must return them
        1 us later. The network's time includes every conversion and scaling.
     2. Same hardware. One CPU core each. The two take turns, so a slow moment
@@ -19,8 +20,8 @@ Rules, fixed before the first timing:
     4. We report the result either way.
     5. The computer must run at a steady speed. Cantera does the same work per
        state in the first two jobs, so its two times must agree. If they don't,
-       nothing is saved. (This caught a run in which the laptop was plugged in
-       halfway: on battery, the processor was about five times slower.)
+       nothing is saved. (Added after a run in which the laptop was plugged in
+       halfway: on battery, Cantera was almost three times slower.)
 
 Only validation runs are used. The test runs are not touched.
 
