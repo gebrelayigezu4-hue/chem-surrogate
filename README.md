@@ -126,6 +126,10 @@ The raw runs, tables and trained networks aren't stored in the repo (see `.gitig
 
 **Next steps:** more training runs near 1000 K, new test runs between the grid points, and a network that conserves atoms by design.
 
+## How it was made
+
+I built this project with help from Claude, Anthropic's AI assistant, including the code and the text of this README.
+
 ## References
 
 - Cantera: https://cantera.org
